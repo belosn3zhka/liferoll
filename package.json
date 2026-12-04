@@ -1,0 +1,40 @@
+{
+ "name": "liferoll",
+ "version": "1.0.0",
+ "main": "main.js",
+ "description": "LIFEROLL",
+ "scripts": {
+  "start": "electron .",
+  "build:win": "electron-builder --win portable nsis --publish never",
+  "cap:add": "cap add android && cap add ios",
+  "cap:sync": "cap sync"
+ },
+ "build": {
+  "appId": "com.liferoll.game",
+  "productName": "LIFEROLL",
+  "files": [
+   "main.js",
+   "www/**"
+  ],
+  "win": {
+   "target": [
+    "nsis",
+    "portable"
+   ]
+  },
+  "directories": {
+   "output": "dist"
+  }
+ },
+ "devDependencies": {
+  "electron": "^30.0.0",
+  "electron-builder": "^24.13.3",
+  "@capacitor/cli": "^6.0.0"
+ },
+ "dependencies": {
+  "@capacitor/core": "^6.0.0",
+  "@capacitor/android": "^6.0.0",
+  "@capacitor/ios": "^6.0.0"
+ },
+ "author": "LIFEROLL"
+}

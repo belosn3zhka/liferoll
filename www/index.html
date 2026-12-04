@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>LIFEROLL — Родился. Не выбирал.</title>
+<style>
+:root{--bg:#e9edf3;--cd:#fff;--tx:#12151f;--mu:#667085;--ac:#4338ca;--ac2:#fff;--gd:#16a34a;--bd:#d5dbe6;--gl:#f5b700;--bad:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1017;--cd:#171b26;--tx:#eef1f8;--mu:#8b93a7;--ac:#8b8cff;--ac2:#0d1017;--gd:#4ade80;--bd:#2a3042;--bad:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1017;--cd:#171b26;--tx:#eef1f8;--mu:#8b93a7;--ac:#8b8cff;--ac2:#0d1017;--gd:#4ade80;--bd:#2a3042;--bad:#f87171}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:540px;margin:0 auto;padding:14px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font:900 clamp(44px,15vw,76px)/.9 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.03em;margin:8px 0 6px;color:var(--ac)}
+.tag{font-size:19px;font-weight:600;margin:0 0 14px}
+.mu{color:var(--mu);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:10px;padding:10px 12px;min-height:44px}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.fg{image-rendering:pixelated;display:block;margin:0 auto 8px;width:100%;max-height:210px;border-radius:12px}.big{width:100%;background:var(--ac);color:var(--ac2);border:0;font-weight:800;font-size:18px;padding:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 30%}
+.hd{display:flex;gap:12px;align-items:center}.av{font-size:48px;line-height:1}
+.nm{font-weight:800;font-size:20px}
+.br{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}.br i{font-style:normal;width:104px}.br em{font-style:normal;width:28px;text-align:right;color:var(--mu)}
+.tr{flex:1;height:9px;background:var(--bd);border-radius:5px;overflow:hidden}.tr b{display:block;height:100%;border-radius:5px;transition:width .3s}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:14px}.ch div{background:var(--bg);border-radius:8px;padding:6px 8px}
+.ev{border:2px solid var(--ac)}.ev p{margin:0 0 10px;font-weight:600;font-size:17px}.ev button{display:block;width:100%;text-align:left;margin-top:6px}
+.lg{max-height:340px;overflow-y:auto;font-size:15px}.lg div{padding:5px 0;border-bottom:1px solid var(--bd)}.lg small{color:var(--mu);margin-right:6px}
+.g{color:var(--gd)}.x{color:var(--bad)}.f{color:var(--gl)}
+.end{text-align:center}.end .sc{font:900 54px/1 Impact,"Arial Black",sans-serif;color:var(--ac)}
+.scn{display:block;width:100%;border-radius:10px;margin-bottom:10px;image-rendering:pixelated}
+.nav{position:sticky;bottom:0;display:flex;gap:4px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));margin-top:8px}
+.nav button{flex:1;min-width:0;padding:5px 1px;font-size:11px;line-height:1.25;min-height:48px;border-radius:9px}
+.nav button.on{background:var(--ac);color:var(--ac2);border-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tb>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}.tb span:first-child{color:var(--mu)}.tb span:last-child{text-align:right}
+.kid{display:flex;gap:10px;align-items:center;padding:6px 0}.kid svg{width:44px;height:56px;border-radius:8px;background:var(--bg);flex:none}
+.tag2{display:inline-block;background:var(--bg);border-radius:8px;padding:3px 8px;margin:2px;font-size:13px}
+.end .sc2{font:900 54px/1 Impact,"Arial Black",sans-serif;color:var(--ac)}
+h2{margin:0 0 10px}
+</style></head><body><div id="app"></div>
+<script>
+let RNG=Math.random,CODE="",SND=true,AC=null;const R=()=>RNG(),ri=(a,b)=>Math.floor(R()*(b-a+1))+a,pick=a=>a[ri(0,a.length-1)],cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+const TM=[.15,.4,.9,1.6],E0=[63,69,75,81],TN=["Низкий доход","Доход ниже среднего","Доход выше среднего","Высокий доход"],FN=["бедной","обычной","состоятельной"],FM=["Мать и отец","Только мать","Только отец","Бабушка и дедушка","Другие родственники","Приёмная семья","Детский дом"];
+const CO=[[["Бурунди","🇧🇮",["Бужумбура","Гитега"]],["Нигер","🇳🇪",["Ниамей","Заядер"]],["Мозамбик","🇲🇿",["Мапуту","Бейра"]],["Афганистан","🇦🇫",["Кабул","Герат"]]],[["Индия","🇮🇳",["Мумбаи","Дели","Патна"]],["Нигерия","🇳🇬",["Лагос","Кано"]],["Пакистан","🇵🇰",["Карачи","Лахор"]],["Бангладеш","🇧🇩",["Дакка","Читтагонг"]],["Филиппины","🇵🇭",["Манила","Себу"]],["Узбекистан","🇺🇿",["Ташкент","Самарканд"]],["Египет","🇪🇬",["Каир","Александрия"]],["Вьетнам","🇻🇳",["Ханой","Хошимин"]]],[["Китай","🇨🇳",["Шанхай","Чэнду"]],["Бразилия","🇧🇷",["Сан-Паулу","Салвадор"]],["Мексика","🇲🇽",["Мехико","Гвадалахара"]],["Турция","🇹🇷",["Стамбул","Анкара"]],["Россия","🇷🇺",["Москва","Казань","Омск"]],["Казахстан","🇰🇿",["Алматы","Астана"]],["Индонезия","🇮🇩",["Джакарта","Сурабая"]],["Аргентина","🇦🇷",["Буэнос-Айрес","Кордова"]]],[["США","🇺🇸",["Нью-Йорк","Хьюстон","Денвер"]],["Германия","🇩🇪",["Берлин","Мюнхен"]],["Япония","🇯🇵",["Токио","Осака"]],["Франция","🇫🇷",["Париж","Лион"]],["Великобритания","🇬🇧",["Лондон","Манчестер"]],["Южная Корея","🇰🇷",["Сеул","Пусан"]],["Швейцария","🇨🇭",["Цюрих","Женева"]]]];
+const NM=["Алекс","Али","Давид","Ли","Омар","Хуан","Иван","Кенджи","Тимур","Лукас"],NF=["Амина","Мария","Мэй","Сара","Айша","Юки","Анна","София","Лейла","Эмма"];
+const JOB=[[["Курьер",.9],["Продавец",1],["Водитель",1.1],["Фермер",.8],["Рабочий",1]],[["Электрик",1.5],["Повар",1.3],["Медик",1.6],["Сварщик",1.6],["Полицейский",1.5]],[["Инженер",2.5],["Врач",3.5],["Юрист",3.2],["Программист",4],["Учитель",1.8]],[["Помощник в мастерской",.5],["Сотрудник кафе (с поддержкой)",.6]]];
+const EDN=["школа","профессия","высшее"];
+const FILL=[["Ты растёшь. Мир кажется огромным.","Обычный год: игры, двор, семья.","Ты многому учишься, сам того не замечая."],["Школа, друзья, первые мечты.","Год прошёл незаметно.","Ты пытаешься понять, кто ты."],["Работа, дом, дела. Год как год.","Ничего особенного, и это тоже жизнь.","Дни складываются в годы."],["Жизнь стала спокойнее.","Ты всё чаще вспоминаешь прошлое.","Ещё один год за плечами."]];
+const TR=["Бурунди","Нигер","Мозамбик","Нигерия","Индия","Бангладеш","Филиппины","Вьетнам","Индонезия","Бразилия"],QK=["Япония","Индонезия","Турция","Мексика","Филиппины","Афганистан","Китай"],FL=["Бангладеш","Пакистан","Индия","Нигерия","Мозамбик","Вьетнам"],EM={"Нигерия":-12,"Мозамбик":-5,"Нигер":-2,"Япония":4,"Швейцария":3,"Южная Корея":2,"США":-2,"Россия":-2};
+const trop=()=>TR.includes(s.c[0]),hcm=()=>s.tier==3&&s.c[0]!="США"?.15:1;
+const MILD=["ОРВИ","грипп","ангину","бронхит","пищевое отравление"];
+let s,ev=null,best=[],ach=[],tree=[],view="menu",tab="life";
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+best=LS("lr_best")||[];SND=LS("lr_snd")!==false;ach=LS("lr_ach")||[];tree=LS("lr_tree")||[];
+const G=(m,f)=>s.male?m:f,d=(k,v)=>{s[k]=cl(s[k]+v)},$=x=>document.getElementById(x);
+const add=(t,c)=>s.log.push({a:s.age,t,c});
+const fm=n=>(n<0?"−":"")+"$"+Math.abs(Math.round(n)).toLocaleString("ru-RU");
+function wp(w){let x=R()*w.reduce((a,b)=>a+b),i=0;while(i<w.length-1&&x>w[i]){x-=w[i];i++}return i}
+const SK=["#f3d2b3","#e0ac7e","#b9805a","#7a4b32"],HC=["#2b1b12","#5a3a22","#b5832f","#111"],CC=["#3b82f6","#ef4444","#10b981","#a855f7","#f59e0b"];
+const RU=["Морозов","Иванов","Смирнов","Кузнецов","Попов","Соколов","Лебедев"];
+const SUR={"Россия":RU,"Казахстан":RU,"Узбекистан":["Каримов","Рахимов","Юсупов"],"США":["Смит","Джонсон","Миллер","Браун","Дэвис"],"Германия":["Мюллер","Шмидт","Вагнер","Фишер"],"Япония":["Сато","Судзуки","Танака","Ватанабэ"],"Франция":["Мартен","Бернар","Дюбуа","Лоран"],"Великобритания":["Тейлор","Эванс","Уилсон","Томас"],"Китай":["Ван","Ли","Чжан","Лю"],"Индия":["Шарма","Патель","Сингх","Кумар"],"Бразилия":["Силва","Сантос","Оливейра"],"Мексика":["Эрнандес","Гарсия","Лопес"],"Турция":["Йылмаз","Кая","Демир"],"Южная Корея":["Ким","Ли","Пак"]},SUR2=["Ахмед","Хан","Диалло","Мбеки","Альварес","Нгуен","Фернандес"];
+const sur=(c,m)=>{let n=pick(SUR[c]||SUR2);if(!m&&["Россия","Казахстан","Узбекистан"].includes(c)&&/(ов|ев|ин)$/.test(n))n+="а";return n};
+const fn=(c,m)=>c=="Россия"||c=="Казахстан"?pick(m?["Александр","Иван","Дмитрий","Артём","Максим"]:["Анна","Мария","Ольга","Екатерина","Алиса"]):pick(m?NM:NF);
+const GL={диабет:"Склонность к диабету 2 типа",онко:"Предрасположенность к онкологии",сердце:"Слабое сердце",долг:"Долголетие в роду"};
+const STG=[[2,"Младенец"],[6,"Маленький ребёнок"],[12,"Школьник"],[17,"Подросток"],[29,"Молодой взрослый"],[49,"Взрослый"],[64,"Зрелый"],[79,"Пожилой"],[999,"Старость"]],stg=a=>STG.find(x=>a<=x[0])[1];
+const HOUSE=["С родителями или опекунами","Аренда","Ипотека","Своя квартира"];
+const ACH=[["c100","💯 Дожить до 100",s=>s.age>=100],["edu","🎓 Высшее образование",s=>s.edu==2],["fam4","👨‍👩‍👧‍👦 Большая семья (4 детей)",s=>s.kd.length>=4],["mil","💰 Миллионер",s=>s.mo>=1e6],["rem","🎗 Победить рак",s=>s.rem.length>0],["em","✈️ Эмигрант",s=>s.em],["hl","🩺 Жизнь без серьёзных болезней",s=>!s.dz&&!s.chr.length&&!s.rem.length&&!s.cn&&s.age>=70],["home","🏠 Своя квартира",s=>s.hs2==3],["rich","📈 Из бедности в богатство",s=>s.fam==0&&s.tier<=1&&s.mo>=200000],["orph","🧸 Детдом и успех",s=>s.fm==6&&s.edu==2]];
+const gm=r=>{const n=r[0];return r[7]=="c"&&s.gn.includes("онко")?2:(n=="Инфаркт"||n=="Инсульт")&&s.gn.includes("сердце")?2:n=="Диабет 2 типа"&&s.gn.includes("диабет")?2.5:1};
+function mkpar(){const f=s.fm,mk=(r,fe,lo,hi)=>({r,f:fe,n:fn(s.c[0],!fe),a0:ri(lo,hi),al:true,j:R()<[.5,.7,.8,.85][s.tier]?pick(JOB[ri(0,1)])[0]:"без работы"});
+ s.par=f==0?[mk("Мать",1,20,36),mk("Отец",0,22,40)]:f==1?[mk("Мать",1,19,38)]:f==2?[mk("Отец",0,21,40)]:f==3?[mk("Бабушка",1,50,66),mk("Дедушка",0,52,68)]:f==4?[R()<.5?mk("Тётя",1,28,48):mk("Дядя",0,28,48)]:f==5?[mk("Приёмная мать",1,30,44),mk("Приёмный отец",0,31,46)]:[]}
+function mksp(){const f=!s.male;s.spo={n:fn(s.c[0],!f),f,a:ri(-4,4),j:pick(JOB[ri(0,2)])[0]};s.sp=s.spo.n}
+function kidAdd(ad){const f=R()<.5;s.kd.push({n:fn(s.c[0],!f),f,b:s.age,sk:R()<.5?s.sk:pick(SK),hc:R()<.5?s.hc:pick(HC),hs:pick(f?["long","bun","pig"]:["short","spiky","cap"]),gl:R()<.15,ad,gn:s.gn.filter(()=>R()<.5),cc:pick(CC)});d("hp",8);add(`👶 ${ad?"Вы усыновили":"В семье родил"+(f?"ась":"ся")} ${ad?(f?"дочь":"сына")+" ":(f?"дочь ":"сын ")}${s.kd[s.kd.length-1].n}.`,"g")}
+function born0(o){
+ const tier=wp([9,40,35,16]),c=pick(CO[tier]),male=R()<.512,by=ri(1960,2024),x=R(),w=[[60,18,4,8,5,2,3],[68,17,3,6,3,2,1],[68,19,3,5,2,2,1],[66,20,3,4,2,3,2]][tier];if(by<1980)w[0]+=10;
+ const fmi=wp(w),pp=[.6,.4,.25,.15][tier],pr=[.03,.1,.2,.3][tier];let fam=x<pp?0:x>1-pr?2:1;if(fmi>=1&&fmi<=4)fam=Math.max(0,fam-1);if(fmi==6)fam=0;
+ const z=R(),dz=z<.002?"ДЦП":z<.0034?"Синдром Дауна":z<.0114?"Врождённый порок сердца":z<.0129?"Врождённая тугоухость":null;
+ s={age:0,male,tier,c,city:pick(c[2]),fam,fm:fmi,dz,by,bmo:ri(1,12),bday:ri(1,28),pf:by<1970?1.5:by<1990?1.25:by<2005?1.1:1,hm:dz=="ДЦП"?1.4:dz=="Синдром Дауна"?2.5:dz=="Врождённый порок сердца"?1.8:1,mm:dz=="Синдром Дауна"?.4:dz=="ДЦП"?.8:1,
+ sur:"",name:"",h:0,hp:ri(40,70),sm:0,lk:ri(25,75),mo:0,edu:0,uni:false,job:null,sal:0,lv:0,sp:null,spo:null,dat:false,kd:[],sib:[],par:[],gn:[],gr:0,st:0,hs2:0,mort:null,fate:1,done:false,log:[],act:0,chr:[],rem:[],dxl:[],term:0,cn:"",smk:0,ns:false,biz:0,em:0,g2:1,fi:[0,0],
+ t:{wk:ri(20,90),so:ri(20,90),ca:ri(20,90),cu:ri(20,90)},sk:pick(SK),hc:pick(HC),cc:pick(CC),hs:"",gl:R()<.18,bd:false,dy:R()<.1?pick(["#3b82f6","#ec4899","#22c55e","#ef4444"]):null};
+ s.seed=CODE;if(o)Object.assign(s,o);else s.bd=s.male&&R()<.3;
+ s.hs=s.hs||pick(s.male?["short","spiky","cap","short"]:["long","bun","pig","long"]);
+ s.sur=s.sur||sur(s.c[0],s.male);s.name=s.name||fn(s.c[0],s.male);
+ if(!o||!o.gn){if(R()<.12)s.gn.push("диабет");if(R()<.1)s.gn.push("онко");if(R()<.14)s.gn.push("сердце");if(R()<.12)s.gn.push("долг")}
+ if(s.gn.includes("долг"))s.hm*=.85;
+ s.h=cl(60+ri(-15,15)-(s.tier==0?10:0)+s.fam*3-(dz&&dz!="Врождённая тугоухость"?12:0));s.sm=dz=="Синдром Дауна"?ri(12,32):cl(ri(30,70)+s.fam*3);
+ mkpar();
+ if(s.fm<=4){const n=wp([[8,15,22,25,30],[20,30,25,15,10],[40,35,15,7,3],[38,38,16,6,2]][s.tier]);for(let i=0;i<n;i++){const f=R()<.49;s.sib.push({n:fn(s.c[0],!f),f,b:R()<.5?-ri(1,8):ri(2,9)})}}
+ add(`Ты родил${G("ся","ась")} ${s.bday}.${s.bmo}.${s.by} в городе ${s.city}, ${s.c[0]} ${s.c[1]}. Семья ${FN[s.fam]}. ${TN[s.tier]}.`,"f");
+ add("👪 "+FM[s.fm]+".");
+ add(dz?`Диагноз с рождения: ${dz}. Семье и врачам предстоит многое решить.`:"Ты родил"+G("ся","ась")+" здоровым.",dz?"x":"g");
+ if(s.tier==0)add("Детские болезни здесь опаснее: врачей мало.");
+ if(trop())add("🦟 В твоей стране распространены малярия и лихорадка денге.");
+ if(QK.includes(s.c[0]))add("🌋 Регион сейсмоопасный: бывают землетрясения.");
+ if(FL.includes(s.c[0]))add("🌊 Здесь часто бывают наводнения.");
+ if(s.tier==3&&s.c[0]!="США")add("🏥 Медицина здесь доступна и почти бесплатна.");
+ if(s.c[0]=="США")add("🏥 Медицина отличная, но очень дорогая.");
+ ev=null;view="birth";tab="life";render()}
+function seedRng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}let a=h;return()=>{a|=0;a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function born(o,sd){CODE=typeof sd=="string"&&sd?sd:Math.random().toString(36).slice(2,8).toUpperCase();RNG=seedRng(CODE);const dl=CODE.startsWith("день-");try{born0(o)}finally{RNG=Math.random}s.daily=dl;birthV()}
+function friend(){const v=($("fc").value||"").trim().toUpperCase();if(v)born(undefined,v)}
+function share(){const x=`LIFEROLL: ${s.name} ${s.sur} прожил${G("","а")} ${s.age} лет (${s.city}, ${s.c[0]}). Очки: ${s.sc}. Код жизни: ${s.seed}. Попробуй родиться в той же семье!`;try{if(navigator.share)navigator.share({text:x});else navigator.clipboard.writeText(x).then(()=>alert("Текст скопирован"))}catch(e){}}
+function snd(f){if(!SND)return;try{const c=AC||(AC=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.04;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.08)}catch(e){}}
+function sett(){$("app").innerHTML=`<div class="card"><b>⚙️ Настройки</b><button style="width:100%;margin-top:10px" onclick="SND=!SND;LS('lr_snd',SND);sett()">🔊 Звук: ${SND?"включён":"выключен"}</button><button style="width:100%;margin-top:8px" onclick="if(confirm('Стереть сохранение, рекорды и достижения?')){try{localStorage.clear()}catch(e){}best=[];ach=[];tree=[];start()}">🗑 Сбросить прогресс</button>${back}</div>`}
+function lineage(){const o=s,k=o.kd.slice().sort((x,y)=>x.b-y.b)[0],rich=o.mo>150000*TM[o.tier],j=v=>cl(v+ri(-15,15));
+ born({c:o.c,city:o.city,tier:o.tier,male:!k.f,name:k.n,sur:o.sur,sk:k.sk,hc:k.hc,hs:k.hs,gl:k.gl,gn:k.gn.slice(),by:o.by+k.b,g2:o.g2+1,fam:rich?2:o.mo>0?1:0,t:{wk:j(o.t.wk),so:j(o.t.so),ca:j(o.t.ca),cu:j(o.t.cu)}})}
+function hz(){const a=s.age;if(a==0)return[.05,.03,.015,.004][s.tier]*s.hm*s.pf;if(a<5)return[.012,.006,.003,.0008][s.tier]*s.hm*s.pf;
+ const e=E0[s.tier]+(EM[s.c[0]]||0)+(s.male?0:4.5),sh=(80-e)*.95;let h=2e-5*Math.exp(.1*(a+sh));if(a>10&&a<40)h+=.0006*(s.tier<2?1.5:1)*(1.5-s.t.ca/100);
+ return Math.min(.9,h*s.pf*s.hm*(1+.15*s.chr.length)*Math.max(.5,Math.min(3,1+(50-s.h)/45)))}
+function job(e){const j=pick(e==2&&s.sm<45?JOB[1]:JOB[e]);s.job=j[0];s.sal=10000*TM[s.tier]*j[1]*(s.dz=="ДЦП"?.75:1);s.lv=0;add(`💼 Теперь ты работаешь: ${j[0].toLowerCase()}.`,"g")}
+function path(){if(s.dz=="Синдром Дауна"){ev={t:"Тебе 18. Семья и специалисты ищут для тебя подходящий путь.",ch:[["🏫 Центр с поддержкой и работа",()=>{s.edu=0;job(3);return"Ты нашёл"+G("","а")+" дело по силам и свой круг общения."}],["🏠 Остаться с семьёй",()=>{d("hp",6);s.edu=0;return"Ты живёшь с близкими, это твоя опора."}]]};return}
+ ev={t:"Тебе 18. Школа позади. Что дальше?",ch:[
+["🎓 Поступать в университет",()=>{const p=s.ns?0:Math.max(.05,Math.min(.9,.12+s.sm/160+s.fam*.12+s.tier*.08));if(R()<p){s.uni=true;s.edu=2;return"🎓 Ты поступил"+G("","а")+" в университет."}s.edu=0;job(0);return"Не прошёл"+G("","ла")+" по баллам или деньгам. Пришлось идти работать."}],
+["🛠 Колледж и профессия",()=>{s.edu=1;job(1);return"Ты получил"+G("","а")+" практичную профессию."}],
+["💼 Сразу работать",()=>{s.edu=0;job(0);return"Ты пошёл"+G("","ла")+" работать, деньги нужны сейчас."}],
+["🌍 Год путешествий",()=>{d("hp",12);d("sm",3);s.edu=0;job(0);return"Год в дороге дал опыт. Потом пришлось искать работу."}]]}}
+function dzEv(r){const[n,,,,hit,chr,leth,k]=r;
+ if(k=="c")return{t:`⚠️ Тяжёлый диагноз: ${n}. Нужно срочно решать, как лечиться.`,ch:[["🏥 Операция и химиотерапия",()=>{const p=[.3,.45,.6,.75][s.tier]*(1-s.age/250)*(s.mo<0?.9:1);s.mo-=15000*TM[s.tier]*hcm();if(R()<p){d("h",-20);d("hp",-10);add("🎗 Ремиссия: болезнь отступила.","g");s.rem.push(n);return`Ты прошёл${G("","ла")} тяжёлое лечение. Диагноз: ${n}.`}s.term=ri(1,3);s.cn=n;d("h",-25);return`Лечение не помогло. Врачи говорят о годе-трёх. Диагноз: ${n}.`}],["🌿 Народные средства",()=>{if(R()<.08){d("h",-15);return"Редкий случай: болезнь отступила."}s.term=ri(1,2);s.cn=n;d("h",-25);return`Время упущено. Диагноз: ${n}.`}],["🚪 Отказаться от лечения",()=>{s.term=ri(1,2);s.cn=n;d("hp",-15);return`Ты решил${G("","а")} не лечиться. Диагноз: ${n}.`}]]};
+ return{t:`Диагноз: ${n}.`,ch:[["🏥 Лечиться",()=>{const p=[.5,.65,.82,.93][s.tier]*(s.mo<0?.9:1);s.mo-=2500*TM[s.tier]*hcm();if(chr&&!s.chr.includes(n))s.chr.push(n);if(R()<p){d("h",-hit/3);return chr?`Лечение работает. Хроническое заболевание под контролем: ${n}.`:`Вылечил${G("ся","ась")}: ${n}.`}d("h",-hit);if(leth&&R()<leth*(1.6-s.tier*.2)){die(n);return null}return`Лечение помогло не полностью: ${n}.`}],["🙈 Не лечиться",()=>{if(chr&&!s.chr.includes(n))s.chr.push(n);d("h",-hit*1.3);if(leth&&R()<leth*2){die(n);return null}if(n=="Депрессия")d("hp",-20);return`Ты не стал${G("","а")} лечиться: ${n}.`}]]}}
+const DZ=[["Аллергия",1,40,()=>.01,3,1,0],["Пневмония",0,99,a=>.015+(a>60?.02:0),18,0,.05],["Аппендицит",5,60,()=>.004,10,0,.01],["Перелом ноги",3,99,a=>.02+(a>65?.03:0),8,0,0],["Бронхиальная астма",2,14,()=>.006,8,1,0],["Диабет 2 типа",30,99,a=>(a-30)*.0007,12,1,.03],["Гипертония",35,99,a=>(a-35)*.0011,10,1,.02],["Депрессия",14,80,()=>.012,5,1,0],["Инфаркт",45,99,a=>(a-45)*.0004,30,1,.18],["Инсульт",50,99,a=>(a-50)*.0004,30,1,.2],
+["Малярия",0,99,a=>trop()?[.03,.008,.002,0][s.tier]*(a<5?2:1):0,15,0,.08],["Лихорадка денге",0,99,()=>trop()?[.01,.01,.008,0][s.tier]:0,10,0,.01],["Туберкулёз",0,99,()=>[.006,.003,.0008,.0001][s.tier],20,0,.1],["Холера",0,99,a=>[.02,.007,.0005,0][s.tier]*(a<8?2:1),12,0,.05],["ВИЧ",15,70,()=>[.004,.0015,.0004,.0002][s.tier],12,1,.05],["ХОБЛ",40,99,a=>(a-40)*.0006*(s.smk?3:.4),12,1,.03],["Ожирение",25,99,()=>.006*(s.tier>=2?1.5:.3),6,1,0],["Хроническая почечная недостаточность",50,99,a=>(a-50)*.0003,10,1,.04],["Болезнь Альцгеймера",70,99,a=>(a-70)*.003,10,1,.03],
+["Лейкоз (рак крови)",1,15,()=>.0004,0,0,0,"c"],["Опухоль мозга",1,99,a=>.00015+a*.000003,0,0,0,"c"],["Рак лёгкого",35,99,a=>1e-5*Math.exp(.075*a)*(s.smk?5:1),0,0,0,"c"],["Рак толстой кишки",40,99,a=>1e-5*Math.exp(.075*a),0,0,0,"c"],["Рак молочной железы",30,99,a=>1.3e-5*Math.exp(.075*a),0,0,0,"c","f"],["Рак простаты",50,99,a=>1.3e-5*Math.exp(.075*a),0,0,0,"c","m"],["Меланома",20,99,a=>4e-6*Math.exp(.075*a),0,0,0,"c"]];
+const gm2=0;
+function year(){
+ if(s.done||ev)return;
+ s.age++;s.act=0;const a=s.age,n=s.log.length;snd(440);
+ if(R()<hz()){if(s.fate&&a>8){s.fate=0;d("h",-25);add("🍀 Карта судьбы: ты был"+G("","а")+" на грани, но чудом выжил"+G("","а")+". Второго шанса не будет.","f")}else return die()}
+ if(s.term){s.term--;d("h",-15);if(!s.term)return die(s.cn);add("Болезнь берёт своё. Дни стали дороже.","x")}
+ d("h",ri(-3,2)-(a>45?(a-45)/15:0)-s.chr.length*.8);d("hp",ri(-4,4)+(s.mo<0?-4:0)+(s.sp?1:0)-(s.st>70?3:0));if(s.st>70)d("h",-2);if(a>35)d("lk",-1);
+ s.st=s.job?cl(s.st*.7+s.lv*6+ri(5,18)):cl(s.st*.6);
+ for(const p of s.par)if(p.al&&R()<Math.max(0,p.a0+a-55)*.004+.0005){p.al=false;d("hp",-15);add(`🕯 ${p.r} ${p.n} умер${p.f?"ла":""}.`,"x");if(a<18&&!s.par.some(q=>q.al)){s.fm=R()<.6?4:6;add(s.fm==4?"Тебя забрали родственники.":"Ты попал"+G("","а")+" в детский дом.","x")}}
+ for(const b of s.sib)if(b.b==a)add(`👶 У тебя родил${b.f?"ась сестра":"ся брат"}: ${b.n}.`,"g");
+ if(s.sp&&R()<Math.max(0,a+s.spo.a-62)*.004){s.sp=null;d("hp",-25);add(`🕯 Умер${s.spo.f?"ла жена":" муж"}: ${s.spo.n}.`,"x")}
+ if(a==3&&(s.tier>0||s.fam>0))add("🧸 Ты пош"+G("ёл","ла")+" в детский сад.");
+ if(a>=6&&a<=22)s.gr=cl(s.sm*.55+s.t.wk*.35+ri(-8,8)-(s.ns?20:0));
+ let inc=0;if(a>=65)inc=s.sal*(s.tier>1?.4:.15);else if(s.job)inc=s.sal;else if(a>=16&&!s.uni&&s.dz!="Синдром Дауна")inc=2500*TM[s.tier];
+ if(a>=18){let cost=4500*TM[s.tier]*(.8+s.kd.length*.2+(s.sp?.3:0))*(s.uni||s.dz=="Синдром Дауна"?.7:1);
+  if(s.hs2==0&&a>=24&&s.dz!="Синдром Дауна"){s.hs2=1;add("🏠 Ты съехал"+G("","а")+" от родных и снимаешь жильё.")}
+  if(s.hs2==0)cost*=.5;if(s.hs2==1)cost+=2500*TM[s.tier];
+  if(s.hs2==2){cost+=s.mort.pay;if(--s.mort.left<=0){s.hs2=3;s.mort=null;add("🏠 Ипотека выплачена. Квартира твоя!","g")}}
+  if(s.uni&&s.c[0]=="США")cost+=15000;
+  s.fi=[inc,cost];s.mo+=inc-cost}
+ if(a==6){if(s.tier<=1&&s.fam==0&&R()<[.3,.1][s.tier]){s.ns=true;d("sm",-8);add("🚫 Семья не может оплатить школу. Ты остаёшься без учёбы.","x")}else add("🎒 Ты пошёл"+G("","а")+" в школу.")}
+ if(a==18){path();return render()}
+ if(s.uni&&a>=19&&a<=21&&R()<.04+(s.sm<40?.08:0)){s.uni=false;s.edu=0;add("Тебя отчислили из университета.","x");job(0)}
+ if(s.uni&&a==22){s.uni=false;add("🎓 Диплом получен!","g");job(2)}
+ if(a==65)add("🏖 Ты вышел"+G("","ла")+" на пенсию.");
+ if(s.sp&&a>=21&&a<=42&&R()<.1&&s.kd.length<4)kidAdd();
+ if(s.sp&&R()<.02){s.sp=null;s.spo=null;d("hp",-15);add("Брак распался. Это было больно.","x")}
+ if(R()<.25&&a>1){d("h",-2);add(`Ты переболел${G("","а")} (${pick(MILD)}).`,"m")}
+ for(const r of DZ.filter(r=>a>=r[1]&&a<=r[2]&&(!r[8]||r[8]==(s.male?"m":"f"))&&!s.chr.includes(r[0])&&!s.term).sort(()=>R()-.5))if(R()<r[3](a)*gm(r)){ev=dzEv(r);s.dxl.push({n:r[0],a});break}
+ if(!ev){const el=EV.filter(e=>a>=e.a[0]&&a<=e.a[1]&&(!e.ok||e.ok())).sort(()=>R()-.5);for(const e of el)if(R()<e.p){ev={t:e.t(),ch:e.ch};break}}
+ if(!ev&&s.log.length==n)add(pick(FILL[a<13?0:a<20?1:a<62?2:3]),"m");
+ render()}
+function mortgage(){const pr=80000*TM[s.tier];if(!s.job||s.mo<pr*.2||s.hs2>=2)return;s.mo-=pr*.2;s.hs2=2;s.mort={left:20,pay:pr*.8*.075};add("🏦 Ты взял"+G("","а")+" ипотеку на 20 лет.","g")}
+function buyHome(){const pr=80000*TM[s.tier];if(s.mo<pr||s.hs2==3)return;s.mo-=pr;s.hs2=3;s.mort=null;add("🏠 Ты купил"+G("","а")+" квартиру.","g");render()}
+const meet=()=>{const p=(.3+s.lk/200+s.hp/300+s.t.so/400)*s.mm;if(s.age<18){d("hp",10);return"💘 Первая любовь! Но школа не вечна: вы расстались."}if(R()<p){s.dat=true;d("hp",10);return"💘 Вы начали встречаться."}d("hp",-8);return"Не сложилось. Бывает."};
+const EV=[
+{a:[12,12],p:1,t:()=>"Ты учишься в школе. Учитель предлагает записаться в спортивную секцию.",ch:[["🏅 Записаться в секцию",()=>{s.sport=1;d("h",8);d("hp",4);if(R()<.15){d("h",-6);return"Ты записал"+G("ся","ась")+" в секцию, но получил"+G("","а")+" травму."}return"Ты записал"+G("ся","ась")+" в секцию и втянул"+G("ся","ась")+" в спорт."}],["🙅 Отказаться",()=>"Ты отказал"+G("ся","ась")+" от секции."],["🤔 Подумать и решить позже",()=>{s.later=1;return"Ты решил"+G("","а")+" подумать."}]]},
+{a:[13,16],p:.6,ok:()=>s.later&&!s.sport,t:()=>"Учитель снова спрашивает про спортивную секцию.",ch:[["🏅 Записаться",()=>{s.later=0;s.sport=1;d("h",8);return"Ты наконец записал"+G("ся","ась")+" в секцию."}],["🙅 Отказаться",()=>{s.later=0;return"Ты окончательно отказал"+G("ся","ась")+"."}]]},
+{a:[3,17],p:.03,ok:()=>s.fm<=4,t:()=>"Семья переезжает.",ch:[["📦 Переехать",()=>{if(R()<.12&&s.tier<3){s.tier++;s.c=pick(CO[s.tier]);s.city=pick(s.c[2]);d("hp",-5);return`Семья переехала за границу: ${s.city}, ${s.c[0]} ${s.c[1]}.`}s.city=pick(s.c[2]);d("hp",-3);return"Семья переехала в другой город: "+s.city+"."}]]},
+{a:[7,16],p:.03,t:()=>"Тебе предлагают сменить школу.",ch:[["🏫 Перейти",()=>{d("sm",3);d("hp",-3);return"Новая школа, новые друзья и требования."}],["📌 Остаться",()=>"Ты остал"+G("ся","ась")+" в своей школе."]]},
+{a:[5,80],p:.04,ok:()=>s.par.some(p=>p.al)||s.sp,t:()=>"Семейный праздник: все собираются вместе.",ch:[["🎂 Пойти",()=>{d("hp",6);return"Тёплый вечер с родными."}],["🚪 Не пойти",()=>{d("hp",-3);return"Ты пропустил"+G("","а")+" праздник."}]]},
+{a:[20,65],p:.04,ok:()=>s.mo>3000*TM[s.tier],t:()=>"Подвернулась выгодная поездка.",ch:[["🧳 Поехать",()=>{s.mo-=3000*TM[s.tier];d("hp",8);return"🧳 Отличная поездка!"}],["🏠 Остаться",()=>"Ты остал"+G("ся","ась")+" дома."]]},
+{a:[28,50],p:.02,ok:()=>s.sp&&s.kd.length==0,t:()=>"Вы с партнёром думаете взять приёмного ребёнка.",ch:[["👶 Усыновить",()=>{kidAdd(1);return null}],["⏳ Пока нет",()=>"Вы решили подождать."]]},
+{a:[25,50],p:.05,ok:()=>s.hs2==1&&s.mo>20000*TM[s.tier]&&s.job,t:()=>"Накоплений хватает на первый взнос за квартиру.",ch:[["🏦 Взять ипотеку",()=>{mortgage();return null}],["🏠 Продолжать снимать",()=>"Ты решил"+G("","а")+" пока снимать."]]},
+{a:[1,10],p:.08,ok:()=>s.tier==0,t:()=>"В семье не хватает еды.",ch:[["🥣 Ждать помощи миссии",()=>{if(R()<.5){d("h",-4);return"Гуманитарная помощь выручила."}d("h",-12);d("sm",-6);return"Недоедание тормозит рост и учёбу."}]]},
+{a:[11,15],p:.1,ok:()=>s.tier<=1&&s.fam==0&&!s.ns,t:()=>"Семье нужны деньги. Тебе предлагают бросить школу и работать.",ch:[["🔨 Пойти работать",()=>{s.ns=true;s.mo+=300*TM[s.tier];d("sm",-3);d("h",-3);return"Ты бросил"+G("","а")+" школу ради заработка."}],["🏫 Продолжить учёбу",()=>{d("hp",-3);return"Семья затянула пояса, но ты учишься."}]]},
+{a:[17,19],p:.08,ok:()=>s.tier<=1&&s.sm>70&&!s.ns,t:()=>"Тебе предлагают грант на учёбу за границей.",ch:[["🎓 Принять",()=>{s.tier++;s.em=1;s.c=pick(CO[s.tier]);s.city=pick(s.c[2]);s.fam=Math.max(s.fam,1);d("hp",8);return`🎓 Ты уехал${G("","а")} учиться: ${s.city}, ${s.c[0]} ${s.c[1]}.`}],["🏠 Остаться",()=>"Ты остал"+G("ся","ась")+" дома."]]},
+{a:[0,99],p:.02,ok:()=>s.tier==0||(s.tier==1&&s.c[0]=="Пакистан")||s.c[0]=="Афганистан",t:()=>"В регионе вспыхнул вооружённый конфликт.",ch:[["🏃 Бежать за границу",()=>{if(R()<.5){s.tier=Math.min(2,s.tier+1);s.c=pick(CO[s.tier]);s.city=pick(s.c[2]);s.mo=0;d("hp",-10);return`Ты бежал${G("","а")} и стал${G("","а")} беженцем: ${s.city}, ${s.c[0]}.`}if(R()<.1){die("война");return null}d("h",-20);return"Побег был тяжёлым. Ты потерял"+G("","а")+" всё."}],["🏚 Остаться",()=>{if(R()<.12){die("война");return null}d("h",-10);d("hp",-15);return"Ты пережил"+G("","а")+" тяжёлые месяцы."}]]},
+{a:[0,99],p:.008,ok:()=>QK.includes(s.c[0]),t:()=>"Началось сильное землетрясение.",ch:[["🏃 Бежать из дома",()=>{if(R()<.06){die("землетрясение");return null}d("h",-ri(5,25));s.mo-=2000*TM[s.tier];return"Ты выжил"+G("","а")+", но дом повреждён."}]]},
+{a:[0,99],p:.015,ok:()=>FL.includes(s.c[0]),t:()=>"Наводнение затопило район.",ch:[["🌊 Эвакуироваться",()=>{s.mo-=1500*TM[s.tier];d("hp",-5);return"Ты пережил"+G("","а")+" потоп, но потерял"+G("","а")+" имущество."}]]},
+{a:[16,80],p:.025,ok:()=>s.tier<=2,t:()=>"Тебя остановили на тёмной улице грабители.",ch:[["💼 Отдать всё",()=>{s.mo-=500*TM[s.tier];d("hp",-4);return"Ты отдал"+G("","а")+" деньги и остал"+G("ся","ась")+" цел"+G("","а")+"."}],["💪 Сопротивляться",()=>{if(R()<.4)return"Ты отбил"+G("ся","ась")+" и убежал"+G("","а")+".";d("h",-15);return"Тебя избили и ограбили."}]]},
+{a:[25,70],p:.05,ok:()=>s.smk,t:()=>"Кашель не проходит. Может, пора бросать курить?",ch:[["🚭 Бросить",()=>{if(R()<.5){s.smk=0;d("hp",-3);return"🚭 Ты бросил"+G("","а")+" курить. Лёгкие скажут спасибо."}return"Бросить не вышло."}],["🚬 Продолжить",()=>"Ты продолжил"+G("","а")+" курить."]]},
+{a:[1,10],p:.12,ok:()=>s.fm==6,t:()=>"К тебе в приют пришла пара. Они хотят тебя усыновить.",ch:[["🏡 Пойти с ними",()=>{s.fm=5;s.fam=1;mkpar();d("hp",15);return"🏡 У тебя появилась семья."}]]},
+{a:[3,15],p:.04,ok:()=>s.fm==0,t:()=>"Родители решили развестись.",ch:[["💔 Принять",()=>{s.fm=R()<.8?1:2;s.par=s.par.filter(p=>s.fm==1?p.f:!p.f);d("hp",-10);return"Родители расстались. Ты остал"+G("ся","ась")+" с одним из них."}]]},
+{a:[1,5],p:.5,ok:()=>s.dz=="Врождённый порок сердца",t:()=>"Врачи говорят: нужна операция на сердце.",ch:[["🏥 Оперировать",()=>{if(R()<[.85,.9,.95,.98][s.tier]){s.hm=1.2;d("h",12);return"Операция прошла успешно. Врождённый порок сердца исправлен."}die("осложнения после операции");return null}],["⏳ Наблюдать",()=>{d("h",-8);return"Решили подождать. Риски остались."}]]},
+{a:[5,17],p:.12,t:()=>"В новой компании тебя зовут играть.",ch:[["🤝 Подружиться",()=>{d("hp",8);return"У тебя появились друзья."}],["🙈 Остаться в стороне",()=>{d("hp",-4);d("sm",2);return"Ты остал"+G("ся","ась")+" сам"+G("","а")+" по себе."}]]},
+{a:[8,17],p:.06,t:()=>"Задира в школе прижал тебя в углу.",ch:[["👊 Дать сдачи",()=>{if(R()<.5){d("hp",6);return"Ты отстоял"+G("","а")+" себя, и тебя зауважали."}d("h",-10);return"Досталось тебе. Синяки заживут."}],["🚶 Уйти",()=>{d("hp",-4);return"Ты ушёл"+G("","ла")+" от драки. Неприятно, но цел"+G("","а")+"."}]]},
+{a:[7,17],p:.07,t:()=>"Школьный предмет не даётся.",ch:[["👩‍🏫 Нанять репетитора",()=>{s.mo-=500*TM[s.tier];d("sm",5);return"Репетитор помог, оценки выросли."}],["📖 Справляться самому",()=>{if(R()<.5){d("sm",4);return"Ты справил"+G("ся","ась")+" упорством."}d("sm",-2);return"Пробел остался."}]]},
+{a:[7,17],p:.06,ok:()=>s.sm>55,t:()=>"Учитель заметил твой талант и зовёт на олимпиаду.",ch:[["🏆 Участвовать",()=>{d("sm",6);d("hp",4);return"Олимпиада прибавила уверенности и знаний."}],["🎮 Отказаться",()=>{d("hp",3);return"Ты выбрал"+G("","а")+" отдых."}]]},
+{a:[15,17],p:.1,t:()=>"Скоро выпускные экзамены.",ch:[["📚 Готовиться всерьёз",()=>{d("sm",5);d("hp",-3);return"Ты хорошо подготовил"+G("ся","ась")+"."}],["😎 Понадеяться на удачу",()=>{if(R()<.4){d("hp",4);return"Повезло!"}d("sm",-3);return"Экзамены прошли плохо."}]]},
+{a:[13,18],p:.08,t:()=>"Старшие ребята зовут тебя «погулять». Ты знаешь, чем это пахнет.",ch:[["🚬 Пойти с ними",()=>{d("hp",6);d("sm",-4);d("h",-6);s.smk=1;return"🚬 Ты начал"+G("","а")+" курить. Было весело, но не бесплатно."}],["🚫 Отказаться",()=>{d("hp",-2);d("sm",2);return"Ты отказал"+G("ся","ась")+" и не пожалел"+G("","а")+"."}]]},
+{a:[14,19],p:.1,t:()=>"Кто-то тебе очень нравится.",ch:[["💬 Признаться",meet],["😶 Промолчать",()=>{d("hp",-3);return"Ты промолчал"+G("","а")+"."}]]},
+{a:[19,45],p:.12,ok:()=>!s.sp&&!s.dat,t:()=>"Ты познакомил"+G("ся","ась")+" с интересным человеком.",ch:[["☕ Пригласить на свидание",meet],["🙅 Пропустить",()=>"Ты не стал"+G("","а")+" ничего начинать."]]},
+{a:[19,60],p:.7,ok:()=>s.dat,t:()=>"Отношения серьёзные. Пора решать: свадьба?",ch:[["💍 Пожениться",()=>{mksp();s.dat=false;s.mo-=4000*TM[s.tier];d("hp",10);return"💍 Вы поженились: "+s.sp+" теперь рядом."}],["💔 Расстаться",()=>{s.dat=false;d("hp",-8);return"Вы расстались."}]]},
+{a:[10,60],p:.05,t:()=>"У тебя появилось время на увлечение.",ch:[["🎸 Музыка",()=>{d("hp",6);d("sm",2);return"Музыка стала твоей отдушиной."}],["⚽ Спорт",()=>{d("h",5);d("lk",2);return"Спорт держит тебя в форме."}],["🎮 Игры",()=>{d("hp",5);d("h",-1);return"Вечера прошли весело."}]]},
+{a:[18,80],p:.015,t:()=>"Ты попал"+G("","а")+" в серьёзную аварию.",ch:[["🚑 Вызвать скорую",()=>{const l=ri(10,35);d("h",-l);s.mo-=3000*TM[s.tier];return"Долгая реабилитация. Потеря здоровья: "+l+"."}]]},
+{a:[22,60],p:.05,ok:()=>s.kd.length>0,t:()=>"Ребёнок попал в неприятную историю.",ch:[["🗣 Поговорить",()=>{d("hp",3);return"Вы поговорили. Стало ближе."}],["💸 Откупиться",()=>{s.mo-=1500*TM[s.tier];return"Проблему решили деньгами."}]]},
+{a:[20,61],p:.08,ok:()=>s.job,t:()=>"Появилась возможность повышения.",ch:[["📈 Просить повышение",()=>{if(R()<.4+s.sm/250+s.t.wk/400){s.lv++;s.sal*=1.18;d("hp",6);return"📈 Повышение! Зарплата выросла."}d("hp",-4);return"Отказали. Придётся ждать."}],["😌 Остаться как есть",()=>"Ты решил"+G("","а")+" не рисковать."]]},
+{a:[20,61],p:.04,ok:()=>s.job,t:()=>"Компания сокращает штат.",ch:[["🔎 Искать новую работу",()=>{if(R()<.65)return"Ты нашёл"+G("","ла")+" новое место.";s.job=null;s.sal=0;d("hp",-10);return"Работу найти не удалось. Тяжёлый период."}]]},
+{a:[18,99],p:.012,t:()=>"Неожиданные деньги: наследство или выигрыш.",ch:[["💰 Забрать",()=>{s.mo+=ri(1,4)*10000*TM[s.tier];d("hp",8);return"💰 Тебе повезло."}]]},
+{a:[38,55],p:.08,t:()=>"Кризис среднего возраста: «Что я сделал со своей жизнью?»",ch:[["🏍 Устроить перемены",()=>{d("hp",8);s.mo-=3000*TM[s.tier];return"Ты разрешил"+G("","а")+" себе встряску. Дорого, но свежо."}],["🧘 Переждать",()=>{d("hp",-6);return"Прошло, но осадок остался."}]]},
+{a:[18,99],p:.04,t:()=>"Мошенники звонят и просят «срочно» перевести деньги.",ch:[["📞 Поверить",()=>{s.mo-=3000*TM[s.tier];d("hp",-8);return"Тебя обманули. Деньги ушли."}],["📵 Положить трубку",()=>"Ты не повёл"+G("ся","ась")+"."]]},
+{a:[20,40],p:.03,ok:()=>s.tier<3&&s.dz!="Синдром Дауна",t:()=>"Появился шанс уехать в страну побогаче.",ch:[["✈️ Переехать",()=>{if(R()<.5){s.tier++;s.em=1;s.c=pick(CO[s.tier]);s.city=pick(s.c[2]);d("hp",5);return`✈️ Ты переехал${G("","а")}: ${s.city}, ${s.c[0]} ${s.c[1]}. Новая жизнь, новые шансы.`}s.mo-=3000*TM[s.tier];d("hp",-10);return"Переезд сорвался. Деньги потрачены."}],["🏠 Остаться",()=>"Ты остал"+G("ся","ась")+" дома."]]},
+{a:[22,50],p:.04,ok:()=>s.dz!="Синдром Дауна",t:()=>"Появилась идея своего бизнеса.",ch:[["🚀 Рискнуть",()=>{if(R()<.35){s.mo+=ri(1,3)*20000*TM[s.tier];d("hp",10);s.biz++;s.job=s.biz>1?"Руководитель компании":"Предприниматель";s.sal=Math.max(s.sal,20000*TM[s.tier]*(s.biz>1?3:1.5));return"🚀 Бизнес выстрелил!"}s.mo-=8000*TM[s.tier];d("hp",-10);return"Бизнес прогорел. Урок дорогой."}],["🛡 Не рисковать",()=>"Ты выбрал"+G("","а")+" стабильность."]]},
+{a:[30,70],p:.06,t:()=>"Умер кто-то из близких.",ch:[["🕯 Пережить",()=>{d("hp",-12);return"Тяжёлая потеря."}]]},
+{a:[0,99],p:.008,t:()=>"Началась эпидемия.",ch:[["😷 Беречься",()=>{if(R()<.3){d("h",-12);return"Ты всё же тяжело переболел"+G("","а")+"."}return"Ты пережил"+G("","а")+" эпидемию без потерь."}]]},
+{a:[65,99],p:.08,t:()=>"Пенсионная свобода: чем заняться?",ch:[["🌱 Сад и дача",()=>{d("hp",6);d("h",3);return"Дача стала любимым местом."}],["✈️ Путешествие",()=>{s.mo-=3000*TM[s.tier];d("hp",10);return"Ты увидел"+G("","а")+" мир. Дорого, но того стоило."}]]},
+{a:[60,99],p:.08,ok:()=>!s.sp,t:()=>"Тебе одиноко.",ch:[["📞 Позвонить близким",()=>{d("hp",8);return"Тебе рады. Стало теплее."}],["📺 Остаться дома",()=>{d("hp",-6);return"Вечер прошёл в тишине."}]]}];
+const ACT=[["📚 Учиться",()=>{d("sm",3+(s.t.cu>70?1:0));return"Ты много учил"+G("ся","ась")+"."},6],["🏋 Спорт",()=>{d("h",4);d("lk",1);return"Ты занимал"+G("ся","ась")+" спортом."},6],["🎨 Творчество",()=>{d("hp",4);d("sm",1);return"Ты занимал"+G("ся","ась")+" творчеством."},6],["🎉 Друзья",()=>{d("hp",5);return"Вечер с друзьями удался."},6],["📖 Читать",()=>{d("sm",2);d("hp",2);return"Ты прочитал"+G("","а")+" хорошую книгу."},6],["🎵 Музыка",()=>{d("hp",4);d("sm",1);return"Ты играл"+G("","а")+" и слушал"+G("","а")+" музыку."},6],["🤝 Волонтёрство",()=>{d("hp",5);return"Ты помогал"+G("","а")+" другим."},14],["💼 Усердно работать",()=>{if(!s.job)return"Работы нет, усердствовать негде.";s.mo+=s.sal*.1;s.st=cl(s.st+8);return"Ты много работал"+G("","а")+": премия, но усталость."},18],["🧘 Отдых",()=>{d("hp",4);d("h",2);return"Ты отдохнул"+G("","а")+"."},6],["✈️ Путешествие",()=>{const c=3000*TM[s.tier];if(s.mo<c)return"Не хватило денег на поездку.";s.mo-=c;d("hp",10);d("sm",1);return"✈️ Ты съездил"+G("","а")+" в путешествие."},18]];
+function act(i){if(s.act>=2||ev||s.done)return;s.act++;add(ACT[i][1]());render()}
+function choose(i){if(!ev)return;snd(660);const r=ev.ch[i][1]();if(s.done)return;ev=null;if(r)add(r);render()}
+function die(c){s.done=true;ev=null;const a=s.age;c=c||(a<5?"детская болезнь":a<40?pick(["несчастный случай","тяжёлая болезнь"]):a<70?pick(["болезнь сердца","инсульт","осложнения"]):pick(["остановка сердца","пневмония","старость"]));
+ s.cause=c;s.exp=Math.round(E0[s.tier]+(EM[s.c[0]]||0)+(s.male?0:4.5));
+ s.sc=Math.round(a*.9+s.sm*.25+s.hp*.4+s.lk*.1+Math.min(25,Math.max(0,s.mo)/(6000*TM[s.tier]))+s.kd.length*4+(s.sp?8:0)+s.edu*3);
+ s.bio=`${s.name} ${s.sur} родил${G("ся","ась")} ${s.bday}.${s.bmo}.${s.by} в городе ${s.city}, ${s.c[0]}. ${FM[s.fm]}. Образование: ${EDN[s.edu]}. Работа: ${s.job||"нет"}. ${s.sp?"В браке. ":""}Детей: ${s.kd.length}. Умер${G("","ла")} в ${a} (${s.by+a} год).`;
+ add(`🪦 Ты умер${G("","ла")} в ${a}. Причина: ${c}.`,"x");
+ best.push({n:s.name,a,c:s.city+", "+s.c[1],sc:s.sc});best.sort((x,y)=>y.sc-x.sc);best=best.slice(0,5);LS("lr_best",best);
+ tree.unshift({n:s.name+" "+s.sur,by:s.by,dy:s.by+a,c:s.city,g:s.g2});tree=tree.slice(0,10);LS("lr_tree",tree);
+ ach=[...new Set(ach.concat(ACH.filter(x=>x[2](s)).map(x=>x[0])))];LS("lr_ach",ach);LS("lr_save",null);LS("lr_n",(LS("lr_n")||0)+1);snd(110);
+ render()}
+const SKY=a=>a<13?"#bfe3ff":a<30?"#ffe3b0":a<62?"#ffc59a":"#cdb9e8";
+function draw(p){
+ const a=p.age,m=p.male,old=a>=65,[hw,hh,bw,bh,lh]=a<3?[8,7,6,3,2]:a<7?[10,9,6,4,3]:a<13?[10,9,6,5,5]:a<18?[10,9,8,7,6]:[10,9,8,8,7];
+ const O="#1f2937",hr=old?"#e5e7eb":(p.dy&&a>12&&a<40?p.dy:p.hc),sk=p.sk;let o="";const P=(x,y,w,h,c)=>{o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`};
+ const cx=20,by=24,ly=by-lh,ty=ly-bh,hy=ty-hh+1+(old?1:0),hx=cx-hw/2+(old?1:0),bx=cx-bw/2,rich=p.tier==3||p.fam==2;
+ P(cx-4,24,8,1,"rgba(0,0,0,.25)");P(cx-2,ly,2,lh,"#374151");P(cx,ly,2,lh,"#374151");P(cx-2,by-1,2,1,O);P(cx,by-1,2,1,O);
+ P(bx-1,ty-1,bw+2,bh+2,O);P(bx,ty,bw,bh,p.cc);P(bx-1,ty+1,1,Math.max(1,bh-3),sk);P(bx+bw,ty+1,1,Math.max(1,bh-3),sk);
+ if(!m&&a>=12)P(bx-1,ly-1,bw+2,2,p.cc);
+ if(rich&&a>=18){P(cx-1,ty,3,1,"#fff");P(cx,ty+1,1,3,"#b91c1c")}else if(p.tier==0&&a>=3)P(bx+1,ty+bh-2,2,1,"#a16207");
+ P(hx-1,hy-1,hw+2,hh+2,O);P(hx,hy,hw,hh,sk);
+ const hs=a<3?"baby":p.hs;
+ if(hs=="baby")P(cx-1,hy-1,2,1,hr);
+ else if(old&&m){P(hx,hy+2,1,3,hr);P(hx+hw-1,hy+2,1,3,hr)}
+ else{P(hx,hy,hw,3,hr);P(hx,hy+3,1,2,hr);P(hx+hw-1,hy+3,1,2,hr);
+  if(hs=="spiky"){P(hx+1,hy-2,2,2,hr);P(hx+4,hy-3,2,3,hr);P(hx+7,hy-2,2,2,hr)}
+  if(hs=="long"){P(hx-1,hy+2,2,hh,hr);P(hx+hw-1,hy+2,2,hh,hr)}
+  if(hs=="bun")P(cx-1,hy-3,3,3,hr);
+  if(hs=="pig"){P(hx-2,hy+3,2,4,hr);P(hx+hw,hy+3,2,4,hr)}
+  if(hs=="cap"){P(hx,hy,hw,3,p.cc);P(hx-1,hy+2,hw+2,1,O)}}
+ if(a>=50&&a<65&&hs!="baby"){P(hx,hy+2,1,2,"#cfcfcf");P(hx+hw-1,hy+2,1,2,"#cfcfcf")}
+ const ey=hy+Math.round(hh*.55);P(hx+2,ey,1,2,O);P(hx+hw-3,ey,1,2,O);P(cx-1,ey+3,2,1,"#9b4a3a");
+ if(p.gl&&a>=8){P(hx+1,ey-1,3,3,O);P(hx+2,ey,1,1,"#fff");P(hx+hw-4,ey-1,3,3,O);P(hx+hw-3,ey,1,1,"#fff")}
+ if(p.bd&&m&&a>=20)P(hx+1,hy+hh-3,hw-2,3,old?"#e5e7eb":hr);
+ if(old)P(bx+bw+1,ty+2,1,by-ty-2,"#7c4a21");
+ return`<g transform="rotate(${a>=80?8:old?5:0} 20 24)">${o}</g>`}
+const TOMB='<rect x="17" y="12" width="6" height="12" fill="#9ca3af"/><rect x="18" y="11" width="4" height="1" fill="#9ca3af"/><rect x="19" y="14" width="2" height="5" fill="#4b5563"/><rect x="18" y="16" width="4" height="1" fill="#4b5563"/><rect x="14" y="23" width="1" height="1" fill="#ef4444"/><rect x="25" y="23" width="1" height="1" fill="#facc15"/>';
+function fig(){const a=s.age;return`<svg class="fg" viewBox="0 0 40 26" shape-rendering="crispEdges" role="img" aria-label="Персонаж"><rect width="40" height="26" fill="${SKY(a)}"/><rect y="24" width="40" height="2" fill="#5b8c4a"/><rect x="4" y="4" width="6" height="2" fill="#fff"/><rect x="5" y="3" width="3" height="1" fill="#fff"/><rect x="31" y="15" width="2" height="9" fill="#6b4423"/><rect x="29" y="10" width="6" height="6" fill="${a>=62?"#d97706":"#2f7d32"}"/>${s.done?TOMB:draw(s)}</svg>`}
+const mini=k=>`<svg viewBox="12 4 16 22" shape-rendering="crispEdges">${draw({...k,age:s.age-k.b,male:!k.f,tier:s.tier,fam:s.fam,dy:null,bd:false})}</svg>`;
+function crib(){let o="";const P=(x,y,w,h,c)=>{o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`};P(0,0,40,26,"#4b5563");P(0,22,40,4,"#374151");P(9,8,22,15,"#a16207");P(10,9,20,13,"#fde68a");o+=draw({...s,age:0});for(let i=0;i<7;i++)P(11+i*3,9,1,13,"#a16207");P(9,7,22,1,"#a16207");
+ return`<svg class="scn" viewBox="0 0 40 26" shape-rendering="crispEdges" role="img" aria-label="Новорождённый в кроватке">${o}</svg>`}
+function scn(t){let o="";const P=(x,y,w,h,c)=>{o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`};
+ const k=/школ|учител|экзам|задира|олимпиад|репетитор|предмет|секци/.test(t)?"s":/диагноз|заболел|операц|сердц/.test(t)?"h":/работ|повыш|компани|бизнес|штат/.test(t)?"w":/нравит|свидан|свадьб|знаком|отношен|усынов/.test(t)?"l":/землетр|наводн|конфликт|эпидем/.test(t)?"d":/грабит|мошенн|улиц|авари/.test(t)?"t":"o";
+ P(0,0,40,16,{s:"#8c8fb5",h:"#dfeaf0",w:"#9fb1c9",l:"#f3c6d6",d:"#6b7280",t:"#2d3348",o:"#f2d8a7"}[k]);P(0,13,40,3,"#6b5b4a");
+ if(k=="s"){for(let i=0;i<4;i++){P(3+i*9,2,6,6,"#e8f4ff");P(5+i*9,2,1,6,"#6b7280")}P(6,10,6,3,"#8b5a2b");P(24,10,6,3,"#8b5a2b")}
+ if(k=="h"){P(17,2,6,2,"#dc2626");P(19,0,2,6,"#dc2626");P(8,9,24,4,"#fff");P(8,8,6,2,"#93c5fd")}
+ if(k=="w"){P(6,8,28,2,"#6b4423");P(12,3,8,5,"#1f2937");P(13,4,6,3,"#60a5fa");P(24,5,6,3,"#fff")}
+ if(k=="l"){P(10,4,4,3,"#ef4444");P(26,6,4,3,"#ef4444");P(18,2,3,2,"#ef4444")}
+ if(k=="d"){P(2,10,10,3,"#374151");P(14,8,10,5,"#4b5563");P(28,6,8,7,"#374151")}
+ if(k=="t"){P(4,3,8,10,"#1f2937");P(16,5,8,8,"#374151");P(30,2,6,11,"#1f2937");P(14,4,1,9,"#facc15")}
+ if(k=="o"){P(12,5,16,8,"#fbbf77");P(10,3,20,3,"#b45309");P(18,9,4,4,"#78350f")}
+ return`<svg class="scn" viewBox="0 0 40 16" shape-rendering="crispEdges" role="img" aria-label="Иллюстрация события">${o}</svg>`}
+const eduL=()=>{const a=s.age;return a<3?"—":a<6?"Детсад":a<18?(s.ns?"Без школы":Math.max(1,a-5)+" класс"):s.uni?"Студент":EDN[s.edu]};
+const jt=()=>s.job?s.job+(s.lv>=3?" (руководитель)":s.lv>=1&&!/Предпр|Руковод/.test(s.job)?" (старший)":""):"нет работы";
+const ssl=()=>{const v=s.edu*15+Math.min(40,Math.max(0,s.mo)/(3000*TM[s.tier]))+s.sal/(8000*TM[s.tier])*5+s.fam*5;return v<25?"Низкий":v<55?"Средний":"Высокий"};
+const bar=(l,v,c)=>`<div class="br"><i>${l}</i><div class="tr"><b style="width:${v}%;background:${c}"></b></div><em>${Math.round(v)}</em></div>`;
+const row=r=>`<div><span>${r[0]}</span><span>${r[1]}</span></div>`;
+const TABS=[["life","🏠","Жизнь"],["char","🧍","Герой"],["fam","👪","Семья"],["hp","🩺","Здоровье"],["car","💼","Карьера"],["fin","💵","Деньги"],["hist","📜","История"]];
+const nav=()=>`<div class="nav">`+TABS.map(t=>`<button class="${tab==t[0]?"on":""}" onclick="tab='${t[0]}';render()">${t[1]}<br>${t[2]}</button>`).join("")+`</div>`;
+const hdr=()=>`<div class="card"><div class="nm">${s.name} ${s.sur}</div><div class="mu">${s.c[1]} ${s.city} · ${s.age} лет · ${s.by+s.age} год</div><div class="two"><div>${bar("❤️ Здоровье",s.h,"var(--bad)")}${bar("😊 Настроение",s.hp,"var(--gl)")}</div><div class="mu" style="font-size:14px;line-height:1.7">💵 ${fm(s.mo)}<br>🎓 ${eduL()}<br>💼 ${jt()}</div></div></div>`;
+const endC=()=>`<div class="card end"><div class="mu">Итог жизни</div><div class="sc2">${s.sc}</div><p>${s.bio}</p><p class="mu">Ожидаемая продолжительность жизни здесь около ${s.exp} лет. Причина смерти: ${s.cause}.</p>${s.kd.length?'<button class="big" onclick="lineage()">👪 Продолжить род (за ребёнка)</button>':""}<p class="mu">Код жизни: <b>${s.seed}</b></p><button class="big" style="margin-top:8px" onclick="born()">🎲 Родиться заново</button><button style="margin-top:8px;width:100%" onclick="share()">📤 Поделиться</button>${back}</div>`;
+const BODY={
+life(){let h=`<div class="card">${fig()}<div class="mu" style="text-align:center">${stg(s.age)}</div></div>`;
+ if(s.done)h+=endC();
+ else if(ev)h+=`<div class="card ev">${scn(ev.t)}<div class="mu">${s.age} лет</div><p>${ev.t}</p>`+ev.ch.map((c,i)=>`<button onclick="choose(${i})">${c[0]}</button>`).join("")+`</div>`;
+ else h+=`<div class="card"><div class="mu">Действия в этом году: осталось ${2-s.act}</div><div class="row">`+ACT.map((x,i)=>s.age>=x[2]&&!(i==7&&!s.job)?`<button ${s.act>=2?"disabled":""} onclick="act(${i})">${x[0]}</button>`:"").join("")+`</div><button class="big" style="margin-top:10px" onclick="year()">Прожить год ▶</button></div>`;
+ return h+`<div class="card lg">`+s.log.slice().reverse().slice(0,6).map(l=>`<div class="${l.c||""}"><small>${l.a}</small>${l.t}</div>`).join("")+`</div>`},
+char(){const rows=[["Имя",s.name+" "+s.sur],["Пол",G("Мужской","Женский")],["Дата рождения",`${String(s.bday).padStart(2,"0")}.${String(s.bmo).padStart(2,"0")}.${s.by}`],["Возраст",s.age+" · "+stg(s.age)],["Место",`${s.c[1]} ${s.city}, ${s.c[0]}`],["Соц. положение",ssl()],["Поколение",s.g2]];
+ return`<div class="card">${fig()}<div class="tb">`+rows.map(row).join("")+`</div></div><div class="card"><b>Характер</b>`+bar("🔨 Трудолюбие",s.t.wk,"var(--ac)")+bar("💬 Общительность",s.t.so,"var(--gl)")+bar("🛡 Осторожность",s.t.ca,"var(--gd)")+bar("🔍 Любознательность",s.t.cu,"var(--bad)")+`<p class="mu">Генетика: `+(s.gn.length?s.gn.map(x=>`<span class="tag2">${GL[x]}</span>`).join(""):"без особенностей")+`</p></div>`},
+fam(){const a=s.age,pr=s.par.map(p=>row([p.r,`${p.n}, ${p.al?(p.a0+a)+" лет, "+p.j:"умер"+(p.f?"ла":"")}`])).join("")||row(["Семья","нет постоянной семьи"]);
+ const sb=s.sib.filter(b=>a>=b.b).map(b=>row([b.f?"Сестра":"Брат",`${b.n}, ${a-b.b} лет`])).join("");
+ const sp=s.sp?row([s.spo.f?"Жена":"Муж",`${s.sp}, ${a+s.spo.a} лет, ${s.spo.j}`]):row(["Партнёр",s.dat?"встречаешься":"нет"]);
+ return`<div class="card"><b>${FM[s.fm]}</b><div class="tb">${pr}${sb}${sp}</div></div><div class="card"><b>Дети</b>`+(s.kd.length?s.kd.map(k=>`<div class="kid">${mini(k)}<div><b>${k.n}</b><div class="mu">${k.f?"Дочь":"Сын"}, ${a-k.b} лет${k.ad?", приёмный":""}</div></div></div>`).join(""):'<div class="mu">Детей нет</div>')+`</div>`},
+hp(){const l=[];if(s.dz)l.push([s.dz,"с рождения"]);s.chr.forEach(n=>l.push([n,"хроническое"]));s.rem.forEach(n=>l.push([n,"ремиссия"]));if(s.term)l.push([s.cn,"тяжёлая стадия"]);if(s.smk)l.push(["Курение","привычка"]);
+ return`<div class="card">${bar("❤️ Здоровье",s.h,"var(--bad)")}${bar("😊 Настроение",s.hp,"var(--gl)")}${bar("😰 Стресс",s.st,"var(--bad)")}<div class="tb">`+(l.length?l.map(row).join(""):row(["Состояние","здоров"+G("","а")]))+`</div><p class="mu">Генетика: `+(s.gn.length?s.gn.map(x=>GL[x]).join(", "):"без особенностей")+`</p></div><div class="card"><b>История диагнозов</b><div class="tb">`+(s.dxl.length?s.dxl.map(x=>row([x.a+" лет",x.n])).join(""):row(["—","диагнозов не было"]))+`</div></div>`},
+car(){const a=s.age;return`<div class="card"><div class="tb">`+[["Этап",eduL()],["Образование",EDN[s.edu]],["Оценки",a>=6&&a<=22?s.gr+"%":"—"],["Работа",jt()],["Зарплата в год",s.sal?fm(s.sal):"—"],["Соц. положение",ssl()]].map(row).join("")+`</div>`+bar("😰 Стресс",s.st,"var(--bad)")+`</div>`},
+fin(){const pr=80000*TM[s.tier],f=s.fi||[0,0];return`<div class="card"><div class="tb">`+[["Капитал",fm(s.mo)],["Доход в год",fm(f[0])],["Расходы в год",fm(f[1])],["Жильё",HOUSE[s.hs2]],s.mort?["Ипотека",`${s.mort.left} лет, ${fm(s.mort.pay)} в год`]:["Пенсия",s.age>=65?"получаешь":"с 65 лет"]].map(row).join("")+`</div>`+(s.age>=21&&!s.done?`<div class="row" style="margin-top:10px"><button ${s.mo>=pr&&s.hs2!=3?"":"disabled"} onclick="buyHome()">🏠 Купить квартиру ${fm(pr)}</button><button ${s.job&&s.mo>=pr*.2&&s.hs2<2?"":"disabled"} onclick="mortgage();render()">🏦 Ипотека, взнос ${fm(pr*.2)}</button></div>`:"")+`<p class="mu">Зарплаты, цены и медицина зависят от страны.</p></div>`},
+hist(){return`<div class="card"><b>История жизни</b><div class="lg" style="max-height:none">`+s.log.slice().reverse().slice(0,120).map(l=>`<div class="${l.c||""}"><small>${l.a}</small>${l.t}</div>`).join("")+`</div></div><div class="card"><b>Семейное древо</b>`+(tree.length?tree.map(x=>`<div class="mu" style="margin-top:6px">${x.g}-е поколение: ${x.n}, ${x.by}–${x.dy}, ${x.c}</div>`).join(""):'<div class="mu">Пока пусто</div>')+`</div>`}};
+function birthV(){const hl=s.h>65?"Хорошее":s.h>45?"Среднее":"Слабое",pz=n=>String(n).padStart(2,"0");
+ const rows=[["Пол",G("Мужской","Женский")],["Страна",s.c[1]+" "+s.c[0]],["Город",s.city],["Дата рождения",`${pz(s.bday)}.${pz(s.bmo)}.${s.by}`],["Возраст","0 лет"],["Семья",FM[s.fm]],["Достаток",["Бедный","Средний","Обеспеченный"][s.fam]],["Здоровье",hl],["Диагноз с рождения",s.dz||"нет"],["Генетика",s.gn.length?s.gn.map(x=>GL[x]).join(", "):"без особенностей"]];
+ $("app").innerHTML=`<div class="card"><h2>${s.daily?"ЖИЗНЬ ДНЯ":"НОВАЯ ЖИЗНЬ"}</h2>${crib()}<div class="nm">${s.name} ${s.sur}</div><div class="tb">`+rows.map(row).join("")+`</div><p class="mu" style="margin-top:10px">Код жизни: <b>${s.seed}</b>. Отправь код другу, и он родится в той же семье (дальше ваши жизни пойдут по-разному).</p><button class="big" style="margin-top:12px" onclick="view='game';render()">Начать жизнь ▶</button></div>`}
+const back='<button style="margin-top:8px;width:100%" onclick="start()">← В меню</button>';
+function start(){view="menu";const sv=LS("lr_save");
+ $("app").innerHTML=`<div class="card"><h1>LIFEROLL</h1><p class="tag">Родился. Не выбирал. Теперь живи.</p><p class="mu">Страна, город, семья, пол, здоровье: всё решает бросок. Дальше решаешь ты. Одна «Карта судьбы» может спасти от смерти, но только раз.</p>${sv&&!sv.done?`<button class="big" style="margin-bottom:8px" onclick="cont()">▶ Продолжить: ${sv.name}, ${sv.age}</button>`:""}<button class="big" onclick="born()">🎲 Новая жизнь</button><button class="big" style="margin-top:8px" onclick="born(undefined,'день-'+new Date().toISOString().slice(0,10))">🌍 Жизнь дня</button><div class="row" style="margin-top:8px"><input id="fc" placeholder="Код друга" maxlength="16" style="flex:2 1 120px;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);text-transform:uppercase"><button onclick="friend()">👥 С другом</button></div><div class="row" style="margin-top:8px"><button onclick="rec()">🏆 Рекорды</button><button onclick="ach_()">🏅 Достижения</button><button onclick="about()">ℹ️ О шансах</button><button onclick="sett()">⚙️ Настройки</button></div><p class="mu" style="margin-top:10px">Прожито жизней: ${LS("lr_n")||0}</p></div>`}
+function cont(){s=LS("lr_save");view="game";tab="life";ev=null;render()}
+function rec(){$("app").innerHTML=`<div class="card"><b>🏆 Лучшие жизни</b>`+(best.length?best.map(b=>`<div style="margin-top:8px">${b.n}, ${b.c}<br><span class="mu">${b.a} лет · ${b.sc} очков</span></div>`).join(""):'<p class="mu">Пока пусто. Проживи первую жизнь.</p>')+back+`</div>`}
+function ach_(){$("app").innerHTML=`<div class="card"><b>🏅 Достижения</b>`+ACH.map(x=>`<div class="kid" style="opacity:${ach.includes(x[0])?1:.45}">${ach.includes(x[0])?"✅":"🔒"} ${x[1]}</div>`).join("")+back+`</div>`}
+function about(){$("app").innerHTML=`<div class="card"><b>ℹ️ О шансах</b><p class="mu">Цифры упрощены и приближены к данным ООН, ВОЗ и Всемирного банка. Это игра, а не точная статистика.<br>• Страна: ~9% очень бедные, 40% ниже среднего, 35% выше среднего, 16% богатые.<br>• Семья: около 2/3 с обоими родителями, остальные с одним из родителей, родственниками, в приёмной семье или детском доме. Вероятности зависят от страны и года рождения.<br>• С рождения: ДЦП ~0,2%, синдром Дауна ~0,14%, порок сердца ~0,8%, тугоухость ~0,15%. Около 99% рождаются без таких диагнозов.<br>• Болезни зависят от возраста, пола, страны и генетики: рак, инфаркт, инсульт, диабет, астма, малярия, туберкулёз и другие.<br>• Страна влияет на школу, цену лечения, стихийные бедствия, конфликты и зарплаты.<br>• Продолжительность жизни: 63–81 год в зависимости от страны и пола.</p>`+back+`</div>`}
+function render(){
+ if(view=="menu")return start();if(view=="birth")return birthV();
+ if(!s.done)LS("lr_save",s);
+ $("app").innerHTML=hdr()+BODY[tab]()+nav()}
+start();
+</script></body></html>
